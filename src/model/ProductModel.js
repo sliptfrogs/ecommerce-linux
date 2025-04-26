@@ -1,0 +1,157 @@
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/sequelize.js";
+import { User } from "./index.js";
+import Category from "./CategoryModel.js";
+const ProductModel = sequelize.define('product',{
+    adminId:{
+        type:DataTypes.INTEGER,
+        allowNull:true,
+        references:{
+            model:User,
+            key:'id'
+        },
+        onUpdate:'CASCADE',
+        onDelete:'SET NULL'
+    },
+    updateByAdminId:{
+        type:DataTypes.INTEGER,
+        allowNull:true,
+        references:{
+            model:User,
+            key:'id'
+        },
+        onUpdate:'CASCADE',
+        onDelete:'SET NULL'
+    },
+    categoryId:{
+        type:DataTypes.INTEGER,
+        allowNull:true,
+        references:{
+            model:Category,
+            key:'id'
+        },
+        onUpdate:'CASCADE',
+        onDelete:'SET NULL'
+    },
+    name:{
+        type:DataTypes.STRING(255),
+        allowNull:false,
+    },
+    title:{
+        type:DataTypes.STRING(255),
+        allowNull:false,
+    },
+    brand:{
+        type:DataTypes.STRING(255),
+        allowNull:true,
+    },
+    price:{
+        type:DataTypes.DECIMAL(10,2),
+        allowNull:false,
+        defaultValue: 0.00,
+    },
+    salePrice:{
+        type:DataTypes.DECIMAL(10,2),
+        allowNull:true,
+        defaultValue: 0.00,
+
+    },
+    discountPercent:{
+        type:DataTypes.INTEGER,
+        allowNull:true,
+        defaultValue:0
+    },
+    quantity:{
+        type:DataTypes.INTEGER,
+        allowNull:true,
+    },
+    tag:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    sizeVolume:{
+        type:DataTypes.INTEGER,
+        allowNull:true,
+    },
+    description:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    skinType:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    ingredient:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    benefit:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    usageInstruction:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    productThumbnail:{
+        type:DataTypes.TEXT,
+        allowNull:true
+    },
+    productImageUrl:{
+        type:DataTypes.TEXT,
+        allowNull:true,
+    },
+    certificateTitle:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    certificateImageUrl:{
+        type:DataTypes.TEXT,
+        allowNull:true,
+    },
+    likeCount:{
+        type:DataTypes.INTEGER,
+        defaultValue:0,
+        validate:{
+            min:0
+        }
+    },
+    viewCount:{
+        type:DataTypes.INTEGER,
+        defaultValue:0,
+        validate:{
+            min:0
+        }
+    },
+    isActive:{
+        type:DataTypes.BOOLEAN,
+        defaultValue:0
+    },
+    isDraft:{
+        type:DataTypes.BOOLEAN,
+        defaultValue:1
+    },
+    isIncomplete:{
+        type:DataTypes.BOOLEAN,
+        defaultValue:0
+    },
+    publishedDate:{
+        type:DataTypes.DATE,
+        allowNull:false,
+        validate:{
+            isDate:true
+        }
+    },
+    expiredDate:{
+        type:DataTypes.DATE,
+        allowNull:false,
+        validate:{
+            isDate:true,
+        }
+    }
+},{
+    tableName:'products',
+    freezeTableName:true,
+    timestamps:true,
+})
+export default ProductModel
